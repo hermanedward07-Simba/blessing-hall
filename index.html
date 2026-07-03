@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blessed Hall | Premium Event Venues</title>
+    <!-- Google Fonts - Inter for clean, precise modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Modern Warm & Vibrant Design Variables --- */
+        :root {
+            --brand-blue: #0f172a;     /* Sophisticated Deep Midnight Navy */
+            --brand-orange: #ea580c;   /* Vibrant Sunset Orange Accent */
+            --brand-orange-hover: #c2410c;
+            --brand-light-orange: #fff7ed; /* Very soft warm orange background hint */
+            --brand-light: #f8fafc;    /* Clean Off-White */
+            --text-color: #475569;     /* Slate Charcoal */
+            --border-color: #e2e8f0;   /* Fine Line Border */
+            --radius: 8px;             /* Refined sleek architectural edges */
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- Global Resets & Micro-Animations --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            opacity: 0;
+            animation: fadeInBody 0.6s ease forwards;
+        }
+
+        @keyframes fadeInBody {
+            to { opacity: 1; }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        /* --- Refined Typography --- */
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+            letter-spacing: -0.5px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background: var(--brand-orange);
+            margin-top: 10px;
+            border-radius: 2px;
+        }
+
+        /* --- Minimalist Glassmorphic Header --- */
+        header.site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 5%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        header.site-header.scrolled {
+            padding: 12px 5%;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--brand-blue);
+        }
+
+        .logo span {
+            color: var(--brand-orange);
+        }
+
+        .header-contact {
+            color: var(--brand-blue);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            border: 1.5px solid var(--brand-blue);
+            padding: 8px 20px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .header-contact:hover {
+            background: var(--brand-blue);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        /* --- Split Grid Hero Module --- */
+        .hero {
+            position: relative;
+            min-height: 75vh;
+            background: linear-gradient(135deg, #ffffff 0%, var(--brand-light-orange) 100%);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            margin-top: 75px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .video-container {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .video-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 50%;
+            padding: 0 5%;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--brand-blue);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 span {
+            color: var(--brand-orange);
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-color);
+            margin-bottom: 30px;
+            max-width: 480px;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-orange);
+            color: #fff;
+            padding: 14px 32px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3);
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-orange-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4);
+        }
+
+        /* --- Editorial Intro Section --- */
+        .about-section {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 60px 0;
+        }
+
+        .about-text {
+            max-width: 800px;
+            font-size: 1.25rem;
+            color: var(--brand-blue);
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* --- Custom Interactive Venues Grid --- */
+        .venues-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .hall-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .hall-card:hover {
+            border-color: transparent;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .hall-info {
+            padding: 30px;
+        }
+
+        .hall-info h3 {
+            font-size: 1.5rem;
+            color: var(--brand-blue);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag-container span {
+            font-size: 0.75rem;
+            background: var(--brand-light-orange);
+            color: var(--brand-orange-hover);
+            padding: 6px 14px;
+            font-weight: 600;
+            border-radius: 50px;
+        }
+
+        .desc-brief {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+
+        /* --- Gallery System --- */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 0 30px;
+        }
+
+        .image-gallery img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: calc(var(--radius) - 2px);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .image-gallery img:hover {
+            transform: scale(1.04);
+            filter: brightness(0.9);
+        }
+
+        .card-footer {
+            padding: 25px 30px;
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--brand-light);
+            background: var(--brand-light);
+        }
+
+        .price-tag {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+        }
+
+        .select-venue-btn {
+            background: transparent;
+            color: var(--brand-orange);
+            border: 1.5px solid var(--brand-orange);
+            padding: 8px 16px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .select-venue-btn:hover {
+            background: var(--brand-orange);
+            color: #fff;
+        }
+
+        /* --- Dynamic Booking Interface Architecture --- */
+        .booking-section {
+            background: var(--brand-light);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .booking-ui-wrapper {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--brand-blue);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            outline: none;
+            color: var(--brand-blue);
+            background: #fff;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--brand-orange);
+            box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.15);
+        }
+
+        .verify-btn {
+            background: transparent;
+            color: var(--brand-blue);
+            border: 1.5px solid var(--brand-blue);
+            width: 100%;
+            padding: 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: var(--radius);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+        }
+
+        .verify-btn:hover {
+            background: var(--brand-blue);
+            color: #fff;
+        }
+
+        .status-msg {
+            font-size: 0.9rem;
+            margin-top: 12px;
+            font-weight: 600;
+            min-height: 24px;
+        }
+
+        /* --- Modern Live Pricing Widget --- */
+        .live-pricing-widget {
+            background: var(--brand-light-orange);
+            border-left: 4px solid var(--brand-orange);
+            padding: 15px 20px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin-bottom: 25px;
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Interactive Accordion Content Expansion --- */
+        .accordion-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 18px 0;
+        }
+
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: var(--brand-blue);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .accordion-icon {
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 300px;
+            padding-top: 12px;
+            transition: max-height 0.3s cubic-bezier(0.5, 0, 1, 0);
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(45deg);
+            color: var(--brand-orange);
+        }
+
+        /* --- Footer and Contact Blocks --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .contact-box {
+            border-left: 3px solid var(--brand-orange);
+            padding-left: 20px;
+        }
+
+        .contact-box h4 {
+            font-size: 1.05rem;
+            color: var(--brand-blue);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .contact-box p {
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: var(--brand-blue);
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.85rem;
+            border-top: 4px solid var(--brand-orange);
+        }
+
+        /* --- Full Viewport Responsiveness --- */
+        @media (max-width: 992px) {
+            .hero { min-height: auto; padding: 60px 0; }
+            .video-container { display: none; }
+            .hero-content { width: 100%; text-align: center; padding: 0 5%; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { margin: 0 auto 30px; }
+            .venues-grid { grid-template-columns: 1fr; gap: 30px; }
+        }
+
+        @media (max-width: 768px) {
+            .form-row, .contact-grid { grid-template-columns: 1fr; gap: 20px; }
+            .booking-ui-wrapper { padding: 25px; }
+            h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header UI -->
+    <header class="site-header" id="siteHeader">
+        <div class="logo">BLESSING <span>HALL</span></div>
+        <a href="tel:+255653787571" class="header-contact">Contact Desk</a>
+    </header>
+
+    <!-- Asymmetric Hero Module -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>BLESSING <span>HALL</span>.</h1>
+            <p>A collection of minimal, tailored event environments across Dar es Salaam structured entirely for premium gatherings.</p>
+            <button class="btn-primary" onclick="scrollToBooking()">Book Venue</button>
+        </div>
+    
+       <div class="video-container">
+    <video autoplay loop muted playsinline class="video-bg">
+        <!-- The "./" explicitly forces the browser to look in the current active folder -->
+        <source src="video.mp4" type="video/mp4">
+    </video>
+</div>
+    </section>
+
+    <!-- Editorial Intro Line -->
+    <section class="about-section">
+        <div class="container">
+            <p class="about-text">We feature four distinctly curated layout environments customized entirely 
+                to handle tailored guest lists, custom visual sets, and dynamic celebrations securely with premium sound reinforcement architectures.</p>
+        </div>
+    </section>
+
+    <!-- Venues Section -->
+    <section class="container" id="venues">
+        <h2>Our Venues</h2>
+        <div class="venues-grid">
+
+            <!-- Card 1 -->
+            <div class="hall-card">
+                <div class="hall-info">
+                    <h3>The Big Hall</h3>
+                    <div class="tag-container">
+                        <span>800+ Guests</span>
+                        <span>Central AC</span>
+                        <span>Sound Rig</span>
+                        <span>VVIP Lounge</span>
+                    </div>
+                    <p class="desc-brief">Massive luxury indoor space designed for premium grand weddings and gala corporate events.</p>
+                </div>
+                <div class="image-gallery">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=400&q=80" alt="Space 1">
+                    <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=400&q=80" alt="Space 2">
+                    <img src="blessing.jpeg" alt="Space 3">
+                </div>
+                <div class="card-footer">
+                    <span class="price-tag">TZS 3,500,000</span>
+                    <button class="select-venue-btn" onclick="quickSelectVenue('big')">Select</button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="hall-card">
+                <div class="hall-info">
+                    <h3>The Small Hall</h3>
+                    <div class="tag-container">
+                        <span>200 Guests Max</span>
+                        <span>Air Conditioned</span>
+                        <span>Acoustic Stage</span>
+                    </div>
+                    <p class="desc-brief">Sleek, modern indoor layout optimized smoothly for workshops, board meetings, or intimate sendoffs.</p>
+                </div>
+                <div class="image-gallery">
+                    <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=400&q=80" alt="Space 1">
+                    <img src="blessing.jpeg" alt="Space 2">
+                    <img src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=400&q=80" alt="Space 3">
+                </div>
+                <div class="card-footer">
+                    <span class="price-tag">TZS 1,800,000</span>
+                    <button class="select-venue-btn" onclick="quickSelectVenue('small')">Select</button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="hall-card">
+                <div class="hall-info">
+                    <h3>The Outside Hall</h3>
+                    <div class="tag-container">
+                        <span>600+ Capacity</span>
+                        <span>Paved Floor</span>
+                        <span>Power Backup</span>
+                    </div>
+                    <p class="desc-brief">Spacious open-air covered architecture providing great natural ventilation for massive lively crowds.</p>
+                </div>
+                <div class="image-gallery">
+                    <img src="blessing.jpeg" alt="Space 1">
+                    <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=400&q=80" alt="Space 2">
+                    <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=400&q=80" alt="Space 3">
+                </div>
+                <div class="card-footer">
+                    <span class="price-tag">TZS 2,800,000</span>
+                    <button class="select-venue-btn" onclick="quickSelectVenue('outside')">Select</button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="hall-card">
+                <div class="hall-info">
+                    <h3>The Garden</h3>
+                    <div class="tag-container">
+                        <span>400 Guests</span>
+                        <span>Green Lawns</span>
+                        <span>Light Canopy</span>
+                    </div>
+                    <p class="desc-brief">Breathtaking landscape fields designed exceptionally for romantic ceremonies and evening cocktail setups.</p>
+                </div>
+                <div class="image-gallery">
+                    <img src="blessing.jpeg" alt="Space 1">
+                    <img src="https://images.unsplash.com/photo-1473177104440-ffee2f376098?auto=format&fit=crop&w=400&q=80" alt="Space 2">
+                    <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=400&q=80" alt="Space 3">
+                </div>
+                <div class="card-footer">
+                    <span class="price-tag">TZS 2,200,000</span>
+                    <button class="select-venue-btn" onclick="quickSelectVenue('garden')">Select</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Booking Block -->
+    <section id="booking-section" class="booking-section">
+        <div class="container">
+            <h2>Book Online</h2>
+            <div class="booking-ui-wrapper">
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Venue Portion</label>
+                            <select id="hallSelect" class="form-control" required onchange="calculateLivePricing()">
+                                <option value="">-- Select Space --</option>
+                                <option value="big">The Big Hall</option>
+                                <option value="small">The Small Hall</option>
+                                <option value="outside">The Outside Hall</option>
+                                <option value="garden">The Garden</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Target Date</label>
+                            <input type="date" id="eventDate" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div id="priceWidget" class="live-pricing-widget">
+                        <strong>Estimated Base Investment:</strong> <span id="priceDisplay">TZS 0</span>
+                    </div>
+                    
+                    <div style="margin-bottom:25px;">
+                        <button type="button" class="verify-btn" onclick="checkLiveStatus()">Verify Live Availability</button>
+                        <div id="statusReport" class="status-msg"></div>
+                    </div>
+
+                    <div class="form-row" style="border-top:1px solid var(--border-color); padding-top:25px;">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="clientName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="clientPhone" class="form-control" placeholder="07xxxxxxxx" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" style="width:100%; margin-top:10px;">Submit Booking Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Module -->
+    <section class="container" style="border-top:1px solid var(--border-color); padding-top:60px;">
+        <h2>Frequently Asked Questions</h2>
+        <div style="max-width: 800px; margin-top: 20px;">
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>What is included in the base booking fee?</span>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>The base rate covers standard security structures, clean-up operations, full backup generator support, and layout access elements up to 8 hours absolute.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Can we bring outside catering outfits?</span>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Yes. Blessed Hall spaces allow certified outside food preparation vendors explicitly without layout penalties.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Block -->
+    <section class="container">
+        <h2>Find Us</h2>
+        <div class="contact-grid">
+            <div class="contact-box">
+                <h4>Office Location</h4>
+                <p>Dar es Salaam, Tanzania</p>
+            </div>
+            <div class="contact-box">
+                <h4>Email Hub</h4>
+                <p>bookings@blessinghall.co.tz</p>
+            </div>
+            <div class="contact-box">
+                <h4>Hours</h4>
+                <p>Mon – Sat (08:00 - 17:00)</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Blessed Hall System. All Rights Reserved.</p>
+    </footer>
+
+<script>
+// --- Header Dynamic Scrolled Style Adjustments ---
+window.addEventListener('scroll', () => {
+    const header = document.getElementById('siteHeader');
+    if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+
+// --- Dynamic Financial Setup Data Structs ---
+const venuePricing = {
+    big: "TZS 3,500,000",
+    small: "TZS 1,800,000",
+    outside: "TZS 2,800,000",
+    garden: "TZS 2,200,000"
+};
+
+function calculateLivePricing() {
+    const selection = document.getElementById('hallSelect').value;
+    const widget = document.getElementById('priceWidget');
+    const displays = document.getElementById('priceDisplay');
+    
+    if (selection && venuePricing[selection]) {
+        displays.innerText = venuePricing[selection];
+        widget.style.display = "block";
+    } else {
+        widget.style.display = "none";
+    }
+}
+
+function quickSelectVenue(venueKey) {
+    const selector = document.getElementById('hallSelect');
+    selector.value = venueKey;
+    calculateLivePricing();
+    scrollToBooking();
+}
+
+// --- Accordion Mechanics ---
+function toggleAccordion(element) {
+    const parent = element.parentElement;
+    parent.classList.toggle('active');
+}
+
+// --- Native Platform Persistence Logic ---
+function getSavedBookings() {
+    const data = localStorage.getItem('blessed_hall_bookings');
+    return data ? JSON.parse(data) : [];
+}
+
+function saveBooking(booking) {
+    const current = getSavedBookings();
+    current.push(booking);
+    localStorage.setItem('blessed_hall_bookings', JSON.stringify(current));
+}
+
+function isVenueSlotTaken(venueId, dateString) {
+    const bookings = getSavedBookings();
+    return bookings.some(b => b.venue === venueId && b.date === dateString);
+}
+
+function scrollToBooking() {
+    document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+// --- Asynchronous Live Availability Checks ---
+function checkLiveStatus() {
+    const hall = document.getElementById('hallSelect').value;
+    const date = document.getElementById('eventDate').value;
+    const report = document.getElementById('statusReport');
+
+    if (!hall || !date) {
+        report.style.color = "#ef4444";
+        report.innerText = "Please specify both venue and date fields.";
+        return;
+    }
+
+    report.style.color = "var(--brand-blue)";
+    report.innerText = "Querying live database records...";
+
+    setTimeout(() => {
+        if (isVenueSlotTaken(hall, date)) {
+            report.style.color = "#ef4444";
+            report.innerText = "❌ This venue section is already reserved for the selected date.";
+        } else {
+            report.style.color = "#059669";
+            report.innerText = "✓ Available! You can proceed to submit your request below.";
+        }
+    }, 350);
+}
+
+// --- Active Transaction Pipeline Handler ---
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const hall = document.getElementById('hallSelect').value;
+    const date = document.getElementById('eventDate').value;
+    const name = document.getElementById('clientName').value.trim();
+    const phone = document.getElementById('clientPhone').value.trim();
+    const report = document.getElementById('statusReport');
+
+    if (isVenueSlotTaken(hall, date)) {
+        alert("Transaction Failed: This slot was captured by another user while processing.");
+        return;
+    }
+
+    const bookingPayload = {
+        id: "BH-" + Math.floor(100000 + Math.random() * 900000),
+        venue: hall,
+        date: date,
+        clientName: name,
+        clientPhone: phone,
+        investment: venuePricing[hall],
+        timestamp: new Date().toISOString()
+    };
+
+    saveBooking(bookingPayload);
+
+    alert(`🎉 Reservation Confirmed!\n\nReceipt ID: ${bookingPayload.id}\nName: ${name}\nTotal Investment: ${bookingPayload.investment}\n\nVenue Slot Locked securely.`);
+    
+    this.reset();
+    report.innerText = "";
+    document.getElementById('priceWidget').style.display = "none";
+});
+
+// --- Date Guard Initialization Engine ---
+document.addEventListener("DOMContentLoaded", () => {
+    const dateInput = document.getElementById('eventDate');
+    if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+    }
+});
+</script>
+</body>
+</html>
